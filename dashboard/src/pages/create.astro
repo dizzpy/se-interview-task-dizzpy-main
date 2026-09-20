@@ -1,0 +1,19 @@
+---
+import Shell from "../layouts/Shell.astro";
+---
+
+<Shell title="Create container" current="create">
+  <div class="page-head">
+    <h1>Create a container</h1>
+    <p>Bounds come from live host capacity and your remaining quota.</p>
+    <div class="page-actions">
+      <a class="btn" href="/">Cancel</a>
+    </div>
+  </div>
+
+  <section class="panel create-panel" data-create-form></section>
+
+  <script>
+    import "../islands/create-form";
+  </script>
+</Shell>

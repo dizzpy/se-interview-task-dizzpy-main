@@ -1,0 +1,60 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+
+interface Props {
+  title: string;
+  current?: string;
+}
+
+const { title, current } = Astro.props;
+
+// admin-only entries ship hidden and the session island reveals them once the role is known
+const links = [
+  { href: "/", label: "Containers", key: "containers", adminOnly: false },
+  { href: "/create", label: "Create", key: "create", adminOnly: true },
+  { href: "/users", label: "Users", key: "users", adminOnly: true },
+  { href: "/usage", label: "Usage", key: "usage", adminOnly: true },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title} · LXD Console</title>
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="nav-brand" href="/">LXD CONSOLE</a>
+      <ul class="nav-links">
+        {
+          links.map((link) => (
+            <li class={link.adminOnly ? "hidden" : ""} data-admin-only={link.adminOnly || undefined}>
+              <a
+                class="nav-link"
+                href={link.href}
+                aria-current={current === link.key ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="nav-session">
+        <span class="mono" data-session-identity>…</span>
+        <button class="btn" type="button" data-signout>Sign out</button>
+      </div>
+    </nav>
+
+    <main class="page">
+      <slot />
+    </main>
+
+    <script>
+      import "../islands/session-nav";
+    </script>
+  </body>
+</html>

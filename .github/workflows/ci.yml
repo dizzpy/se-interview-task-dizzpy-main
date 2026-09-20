@@ -1,0 +1,24 @@
+name: ci
+on: [push]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install -r backend/requirements.txt
+      # the suite never touches a real lxd daemon, so it needs no services on the runner
+      - run: cd backend && python -m pytest tests/ -v
+
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: cd dashboard && npm ci
+      - run: cd dashboard && npx astro check
+      - run: cd dashboard && npm run build

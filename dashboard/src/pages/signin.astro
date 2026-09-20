@@ -1,0 +1,79 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+import { API_BASE } from "../lib/api";
+
+// a full navigation and not a fetch, the oauth round trip has to happen in the address bar to set the cookie
+const loginUrl = `${API_BASE}/auth/google/login`;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Sign in · LXD Console</title>
+  </head>
+  <body>
+    <main class="signin">
+      <div class="signin-card panel">
+        <div class="signin-brand">LXD CONSOLE</div>
+        <h1>Sign in</h1>
+        <p>
+          Access is invite only. Sign in with the Google account an administrator invited.
+        </p>
+        <a class="btn btn-primary signin-button" href={loginUrl}>Sign in with Google</a>
+        <p class="signin-foot mono">{API_BASE}</p>
+      </div>
+    </main>
+
+    <style>
+      .signin {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: calc(var(--space) * 3);
+      }
+
+      .signin-card {
+        width: 100%;
+        max-width: 360px;
+        padding: calc(var(--space) * 4);
+        text-align: center;
+      }
+
+      .signin-brand {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        color: var(--fg-2);
+        margin-bottom: calc(var(--space) * 3);
+      }
+
+      .signin-card h1 {
+        margin-bottom: var(--space);
+      }
+
+      .signin-card p {
+        color: var(--fg-1);
+        font-size: 13px;
+        margin-bottom: calc(var(--space) * 3);
+      }
+
+      .signin-button {
+        display: block;
+        padding: calc(var(--space) * 1.25);
+      }
+
+      .signin-button:hover {
+        text-decoration: none;
+      }
+
+      .signin-foot {
+        font-size: 11px;
+        color: var(--fg-2);
+        margin: calc(var(--space) * 3) 0 0;
+      }
+    </style>
+  </body>
+</html>

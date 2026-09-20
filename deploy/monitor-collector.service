@@ -1,0 +1,34 @@
+[Unit]
+Description=LXD monitor metrics collector
+# the collector polls the lxd socket, so starting before lxd only produces a run of stale ticks
+After=network-online.target snap.lxd.daemon.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lxdmon
+Group=lxdmon
+# lxd for the unix socket, ubuntu to traverse the home directory the code is deployed under
+SupplementaryGroups=lxd ubuntu
+WorkingDirectory=/home/ubuntu/se-interview-task-dizzpy/backend
+EnvironmentFile=/home/ubuntu/se-interview-task-dizzpy/.env
+ExecStart=/home/ubuntu/se-interview-task-dizzpy/backend/.venv/bin/python -m collector
+# the loop already survives lxd being down, so a restart here means the process itself died
+Restart=on-failure
+RestartSec=5
+# a retention pass rewrites the whole tinyflux file, and the default 90s stop timeout would sigkill it mid-write
+TimeoutStopSec=330
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+# read-only rather than yes, because the code being run lives under /home and yes would hide it from the unit
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+# the only path this service is allowed to write to, everything else including its own source tree is read-only
+ReadWritePaths=/home/ubuntu/se-interview-task-dizzpy/backend/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,766 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg-0);
+  color: var(--fg-0);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* every number, identifier and terminal line is mono and tabular, so columns line up as values change */
+.mono,
+code,
+pre {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* one visible focus treatment everywhere rather than per-component, keyboard use must never be invisible */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding: 0 calc(var(--space) * 3);
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-brand {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--fg-0);
+}
+
+.nav-brand:hover {
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  list-style: none;
+}
+
+.nav-link {
+  color: var(--fg-1);
+  padding: calc(var(--space) / 2) var(--space);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.nav-link:hover {
+  color: var(--fg-0);
+  background: var(--bg-2);
+  text-decoration: none;
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--fg-0);
+  background: var(--bg-2);
+}
+
+.nav-session {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  font-size: 13px;
+  color: var(--fg-1);
+}
+
+.page {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: calc(var(--space) * 4) calc(var(--space) * 3);
+}
+
+.page-head {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--space) * 2);
+  margin-bottom: calc(var(--space) * 3);
+}
+
+.page-head p {
+  color: var(--fg-2);
+  font-size: 13px;
+}
+
+.page-actions {
+  margin-left: auto;
+}
+
+.panel {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-body {
+  padding: calc(var(--space) * 2);
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1;
+  padding: calc(var(--space) - 1px) calc(var(--space) * 1.5);
+  background: var(--bg-2);
+  color: var(--fg-0);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--fg-2);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #07131f;
+  font-weight: 500;
+}
+
+.btn-danger {
+  color: var(--error);
+  border-color: var(--error-bg);
+}
+
+.btn-danger:hover:not(:disabled) {
+  border-color: var(--error);
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px calc(var(--space) - 2px);
+  border-radius: var(--radius);
+  background: var(--idle-bg);
+  color: var(--idle);
+}
+
+.badge-ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.badge-error {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+/* the thin strip the list uses to say metrics have stopped arriving, deliberately not a blocking dialog */
+.strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  padding: calc(var(--space) - 2px) calc(var(--space) * 2);
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.strip-error {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-2);
+  padding: var(--space) calc(var(--space) * 2);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+th.num {
+  text-align: right;
+}
+
+td {
+  padding: calc(var(--space) * 1.25) calc(var(--space) * 2);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-0);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background: var(--bg-2);
+}
+
+/* a narrow window scrolls the table rather than the page, so the nav and headings stay where they are */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.row-name {
+  display: block;
+  font-weight: 500;
+}
+
+.row-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.row-sub:empty {
+  display: none;
+}
+
+.cell-usage {
+  min-width: 150px;
+}
+
+/* a hairline bar under the numbers, wide enough to read at a glance and thin enough not to compete with them */
+.meter {
+  display: block;
+  height: 3px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--fg-2);
+}
+
+.meter.is-warn .meter-fill {
+  background: var(--warn);
+}
+
+.meter.is-error .meter-fill {
+  background: var(--error);
+}
+
+.is-warn {
+  color: var(--warn);
+}
+
+.is-error {
+  color: var(--error);
+}
+
+.is-muted {
+  color: var(--fg-2);
+}
+
+/* a skeleton row rather than a spinner, so the table's shape is visible before the first response lands */
+.skeleton {
+  display: block;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--bg-2);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* the three states a data view can be in share one centred layout so they read as siblings, not as errors */
+.state {
+  padding: calc(var(--space) * 6) calc(var(--space) * 3);
+  text-align: center;
+  color: var(--fg-1);
+}
+
+.state h2 {
+  color: var(--fg-0);
+  margin-bottom: var(--space);
+}
+
+.state p {
+  font-size: 13px;
+  color: var(--fg-2);
+  margin-bottom: calc(var(--space) * 2);
+}
+
+.state-error h2 {
+  color: var(--error);
+}
+
+.field {
+  display: block;
+  margin-bottom: calc(var(--space) * 2);
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  color: var(--fg-1);
+  margin-bottom: calc(var(--space) / 2);
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--fg-2);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  padding: calc(var(--space) - 1px) var(--space);
+  background: var(--bg-0);
+  color: var(--fg-0);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+input[type="number"],
+textarea {
+  font-family: var(--font-mono);
+}
+
+.form-error {
+  color: var(--error);
+  font-size: 12px;
+  margin-top: var(--space);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+
+/* charts and terminal on the left because they are read, controls on the right because they are acted on */
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: calc(var(--space) * 2);
+  align-items: start;
+}
+
+.detail-main,
+.detail-side {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+@media (max-width: 900px) {
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panel-danger {
+  border-color: var(--error-bg);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--space) / 2) calc(var(--space) * 2);
+  font-size: 12px;
+}
+
+.facts dt {
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.facts dd {
+  color: var(--fg-1);
+  overflow-wrap: anywhere;
+}
+
+/* a segmented control rather than a select, three ranges are worth one click each */
+.seg {
+  margin-left: auto;
+  display: flex;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.seg-btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 3px var(--space);
+  background: transparent;
+  color: var(--fg-2);
+  border: none;
+  border-left: 1px solid var(--line-strong);
+  cursor: pointer;
+}
+
+.seg-btn:first-child {
+  border-left: none;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--bg-2);
+  color: var(--fg-0);
+}
+
+.chart {
+  margin-bottom: calc(var(--space) * 2);
+}
+
+.chart:last-child {
+  margin-bottom: 0;
+}
+
+.chart figcaption {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-2);
+  margin-bottom: var(--space);
+}
+
+.chart-loading {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+.chart-loading .skeleton {
+  height: 150px;
+}
+
+/* uplot draws its own markup, so its legend and cursor have to be pulled into this palette */
+.u-legend {
+  display: none;
+}
+
+.term-output {
+  height: 240px;
+  overflow-y: auto;
+  padding: var(--space);
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.term-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term-cmd {
+  color: var(--accent);
+}
+
+.term-out {
+  color: var(--fg-0);
+}
+
+.term-err {
+  color: var(--error);
+}
+
+.term-warn {
+  color: var(--warn);
+}
+
+.term-meta {
+  color: var(--fg-2);
+}
+
+.term-form {
+  margin-top: var(--space);
+}
+
+.term-form textarea {
+  resize: vertical;
+}
+
+.term-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  margin-top: var(--space);
+}
+
+.invite-form,
+.access-form {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr) auto;
+  gap: calc(var(--space) * 2);
+  align-items: end;
+}
+
+.access-form {
+  grid-template-columns: 2fr 2fr auto;
+  margin-bottom: calc(var(--space) * 2);
+}
+
+.invite-form .field,
+.access-form .field {
+  margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .invite-form,
+  .access-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* the editor opens as a full-width row beneath the user, so the table itself never carries inputs */
+.editor-row td {
+  background: var(--bg-2);
+}
+
+.editor-form {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  gap: var(--space) calc(var(--space) * 2);
+  align-items: end;
+}
+
+.editor-form .field {
+  margin-bottom: 0;
+}
+
+.editor-actions {
+  display: flex;
+  gap: var(--space);
+}
+
+.editor-form .form-error {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .editor-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grant-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space);
+}
+
+.grant-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  padding: var(--space);
+  background: var(--bg-2);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.usage-stack {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--space) * 3);
+}
+
+@media (max-width: 760px) {
+  .stat-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stat {
+  display: grid;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-2);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  text-align: left;
+}
+
+.stat-sub {
+  font-size: 12px;
+  color: var(--fg-2);
+  text-align: left;
+}
+
+.meter-tall {
+  height: 5px;
+  margin-top: var(--space);
+}
+
+.create-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--space) * 4);
+}
+
+@media (max-width: 760px) {
+  .create-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.create-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  margin-top: calc(var(--space) * 3);
+  padding-top: calc(var(--space) * 2);
+  border-top: 1px solid var(--line);
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+.slider-row output {
+  min-width: 90px;
+}
+
+/* the bounds are the point of this control, so the track is plain and the numbers beside it do the work */
+input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+  background: transparent;
+}
+
+input[type="range"]:disabled {
+  accent-color: var(--fg-2);
+  opacity: 0.5;
+}
+
+/* a styled dialog rather than window.confirm, so the destructive step is visibly part of this app */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--space) * 3);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-1);
+}
+
+.hidden {
+  display: none !important;
+}

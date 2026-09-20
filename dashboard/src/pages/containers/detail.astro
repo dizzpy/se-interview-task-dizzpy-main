@@ -1,0 +1,125 @@
+---
+import Shell from "../../layouts/Shell.astro";
+
+// a static build cannot pre-render /containers/{id}, the ids only exist at runtime, so the id is a query parameter
+---
+
+<Shell title="Container" current="containers">
+  <div class="page-head">
+    <h1 class="mono" data-detail-name>…</h1>
+    <span class="badge" data-detail-status></span>
+    <div class="page-actions">
+      <a class="btn" href="/">All containers</a>
+    </div>
+  </div>
+
+  <div data-detail-error></div>
+
+  <div class="detail-grid">
+    <div class="detail-main">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>History</h2>
+          <div class="seg" data-range>
+            <button class="seg-btn" type="button" data-range-key="1h" aria-pressed="true">1h</button>
+            <button class="seg-btn" type="button" data-range-key="6h" aria-pressed="false">6h</button>
+            <button class="seg-btn" type="button" data-range-key="24h" aria-pressed="false">24h</button>
+          </div>
+        </div>
+        <div class="panel-body" data-history></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Terminal</h2>
+          <span class="field-hint">Read-only allowlist, 5s limit, 10 commands per minute</span>
+        </div>
+        <div class="panel-body" data-terminal></div>
+      </section>
+    </div>
+
+    <aside class="detail-side">
+      <section class="panel hidden" data-admin-panel>
+        <div class="panel-head"><h2>Lifecycle</h2></div>
+        <div class="panel-body">
+          <div class="btn-row" data-lifecycle>
+            <button class="btn" type="button" data-action="start">Start</button>
+            <button class="btn" type="button" data-action="stop">Stop</button>
+            <button class="btn" type="button" data-action="restart">Restart</button>
+            <button class="btn" type="button" data-action="freeze">Freeze</button>
+            <button class="btn" type="button" data-action="unfreeze">Unfreeze</button>
+          </div>
+          <p class="form-error hidden" data-lifecycle-error></p>
+        </div>
+      </section>
+
+      <section class="panel hidden" data-admin-panel>
+        <div class="panel-head"><h2>Limits</h2></div>
+        <div class="panel-body">
+          <form data-limits>
+            <label class="field">
+              <span class="field-label">Memory (MB)</span>
+              <input type="number" name="ram_mb" min="1" step="1" required />
+            </label>
+            <label class="field">
+              <span class="field-label">CPU cores</span>
+              <input type="number" name="cpu_cores" min="1" step="1" required />
+            </label>
+            <label class="field">
+              <span class="field-label">Disk (GB)</span>
+              <input type="number" name="disk_gb" min="1" step="1" required />
+            </label>
+            <button class="btn btn-primary" type="submit">Apply limits</button>
+            <p class="form-error hidden" data-limits-error></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Details</h2></div>
+        <div class="panel-body">
+          <dl class="facts" data-facts></dl>
+        </div>
+      </section>
+
+      <section class="panel panel-danger hidden" data-admin-panel>
+        <div class="panel-head"><h2>Delete</h2></div>
+        <div class="panel-body">
+          <p class="field-hint">
+            Deleting removes the instance from LXD. This cannot be undone.
+          </p>
+          <button class="btn btn-danger" type="button" data-delete-open>Delete container</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop hidden" data-modal>
+    <div class="modal panel" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+      <div class="panel-head"><h2 id="delete-title">Delete this container?</h2></div>
+      <div class="panel-body">
+        <p class="field-hint">
+          The instance and everything inside it is removed from LXD. Type the container's name to
+          confirm.
+        </p>
+        <label class="field">
+          <span class="field-label">Container name</span>
+          <input type="text" data-delete-input autocomplete="off" spellcheck="false" />
+        </label>
+        <div class="btn-row">
+          <button class="btn btn-danger" type="button" data-delete-confirm disabled>
+            Delete permanently
+          </button>
+          <button class="btn" type="button" data-delete-cancel>Cancel</button>
+        </div>
+        <p class="form-error hidden" data-delete-error></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import "../../islands/container-detail";
+    import "../../islands/history-chart";
+    import "../../islands/terminal";
+  </script>
+</Shell>

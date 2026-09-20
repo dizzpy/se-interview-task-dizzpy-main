@@ -1,0 +1,50 @@
+---
+import Shell from "../layouts/Shell.astro";
+---
+
+<Shell title="Users" current="users">
+  <div class="page-head">
+    <h1>Users</h1>
+    <p>Invite-only. A quota of zero means the user may allocate nothing.</p>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Invite a user</h2></div>
+    <div class="panel-body">
+      <form class="invite-form" data-invite>
+        <label class="field">
+          <span class="field-label">Google account email</span>
+          <input type="email" name="email" required autocomplete="off" placeholder="person@example.com" />
+        </label>
+        <label class="field">
+          <span class="field-label">Memory quota (MB)</span>
+          <input type="number" name="quota_ram_mb" min="0" step="1" value="2048" />
+        </label>
+        <label class="field">
+          <span class="field-label">CPU quota (cores)</span>
+          <input type="number" name="quota_cpu_cores" min="0" step="1" value="2" />
+        </label>
+        <label class="field">
+          <span class="field-label">Disk quota (GB)</span>
+          <input type="number" name="quota_disk_gb" min="0" step="1" value="20" />
+        </label>
+        <button class="btn btn-primary" type="submit">Send invite</button>
+      </form>
+      <p class="form-error hidden" data-invite-error></p>
+    </div>
+  </section>
+
+  <section class="panel" data-users></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Container access</h2>
+      <span class="field-hint">Grants a user visibility and control of one container</span>
+    </div>
+    <div class="panel-body" data-access></div>
+  </section>
+
+  <script>
+    import "../islands/users-page";
+  </script>
+</Shell>

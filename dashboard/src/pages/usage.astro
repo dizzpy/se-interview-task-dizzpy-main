@@ -1,0 +1,23 @@
+---
+import Shell from "../layouts/Shell.astro";
+---
+
+<Shell title="Usage" current="usage">
+  <div class="page-head">
+    <h1>Usage</h1>
+    <p>Allocation is what was reserved. Consumption is what was actually measured.</p>
+    <div class="page-actions">
+      <div class="seg" data-range>
+        <button class="seg-btn" type="button" data-range-key="1h" aria-pressed="true">1h</button>
+        <button class="seg-btn" type="button" data-range-key="6h" aria-pressed="false">6h</button>
+        <button class="seg-btn" type="button" data-range-key="24h" aria-pressed="false">24h</button>
+      </div>
+    </div>
+  </div>
+
+  <div data-usage></div>
+
+  <script>
+    import "../islands/usage-page";
+  </script>
+</Shell>

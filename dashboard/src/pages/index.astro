@@ -1,0 +1,19 @@
+---
+import Shell from "../layouts/Shell.astro";
+---
+
+<Shell title="Containers" current="containers">
+  <div class="page-head">
+    <h1>Containers</h1>
+    <p>Refreshed every 10 seconds from the collector's last snapshot.</p>
+    <div class="page-actions">
+      <a class="btn hidden" href="/create" data-admin-only>New container</a>
+    </div>
+  </div>
+
+  <section class="panel" data-container-list></section>
+
+  <script>
+    import "../islands/metrics-table";
+  </script>
+</Shell>

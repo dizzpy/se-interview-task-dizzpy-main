@@ -1,0 +1,32 @@
+[Unit]
+Description=LXD monitor API
+# the api talks to the lxd socket on almost every route, so starting before lxd only produces a run of 503s
+After=network-online.target snap.lxd.daemon.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lxdmon
+Group=lxdmon
+# lxd for the unix socket, ubuntu to traverse the home directory the code is deployed under
+SupplementaryGroups=lxd ubuntu
+WorkingDirectory=/home/ubuntu/se-interview-task-dizzpy/backend
+EnvironmentFile=/home/ubuntu/se-interview-task-dizzpy/.env
+# one worker on purpose, the exec rate limiter is per-process in-memory state and would multiply across workers
+ExecStart=/home/ubuntu/se-interview-task-dizzpy/backend/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+# read-only rather than yes, because the code being served lives under /home and yes would hide it from the unit
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+# the only path this service is allowed to write to, everything else including its own source tree is read-only
+ReadWritePaths=/home/ubuntu/se-interview-task-dizzpy/backend/data
+
+[Install]
+WantedBy=multi-user.target
